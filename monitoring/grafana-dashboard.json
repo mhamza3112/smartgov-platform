@@ -1,0 +1,8 @@
+{
+  "title": "SmartGov Overview",
+  "panels": [
+    { "title": "CPU", "type": "stat" },
+    { "title": "Memory", "type": "stat" },
+    { "title": "Pods", "type": "graph" }
+  ]
+}

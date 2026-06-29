@@ -1,0 +1,107 @@
+name: Backend CI
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+    paths:
+      - 'backend/**'
+      - 'database/**'
+      - '.github/workflows/backend-ci.yml'
+  pull_request:
+    branches:
+      - main
+      - develop
+    paths:
+      - 'backend/**'
+      - 'database/**'
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_USER: smartgov
+          POSTGRES_PASSWORD: smartgov
+          POSTGRES_DB: smartgov
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+
+    strategy:
+      matrix:
+        node-version: [18.x]
+
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'npm'
+          cache-dependency-path: 'backend/package-lock.json'
+      
+      - name: Install dependencies
+        run: cd backend && npm ci
+      
+      - name: Run ESLint
+        run: cd backend && npm run lint
+        continue-on-error: true
+      
+      - name: Check code formatting
+        run: cd backend && npx prettier --check "src/**/*.js"
+        continue-on-error: true
+      
+      - name: Setup database
+        run: |
+          cd backend
+          npm run migrate
+          npm run seed
+        env:
+          POSTGRES_HOST: localhost
+          POSTGRES_USER: smartgov
+          POSTGRES_PASSWORD: smartgov
+          POSTGRES_DB: smartgov
+      
+      - name: Run unit tests
+        run: cd backend && npm test
+        env:
+          POSTGRES_HOST: localhost
+          POSTGRES_USER: smartgov
+          POSTGRES_PASSWORD: smartgov
+          POSTGRES_DB: smartgov
+      
+      - name: Upload coverage
+        uses: codecov/codecov-action@v3
+        with:
+          files: ./backend/coverage/coverage-final.json
+          flags: backend
+        continue-on-error: true
+
+  build-docker:
+    needs: lint-and-test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop'
+
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v2
+      
+      - name: Build Docker image
+        uses: docker/build-push-action@v4
+        with:
+          context: ./backend
+          file: ./backend/Dockerfile
+          push: false
+          tags: smartgov-backend:${{ github.sha }}

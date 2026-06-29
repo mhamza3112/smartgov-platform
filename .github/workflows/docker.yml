@@ -1,0 +1,15 @@
+name: Docker
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  docker-build-push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build backend image
+        run: docker build -t smartgov-backend ./backend
+      - name: Build frontend image
+        run: docker build -t smartgov-frontend ./frontend

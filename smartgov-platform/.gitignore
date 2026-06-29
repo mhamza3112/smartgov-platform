@@ -1,0 +1,225 @@
+# ============================================================================
+# SmartGov Platform - Git Ignore Rules
+# ============================================================================
+
+# ====================
+# Environment Files
+# ====================
+.env
+.env.local
+.env.*.local
+.env.prod
+.env.dev
+.env.staging
+
+# ====================
+# IDE & Editor
+# ====================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+*.sublime-project
+
+# ====================
+# Node.js / npm
+# ====================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+.nuxt/
+
+# ====================
+# Python
+# ====================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# ====================
+# Terraform
+# ====================
+# Local .terraform directories
+**/.terraform/*
+
+# .tfstate files
+*.tfstate
+*.tfstate.*
+
+# Crash log files
+crash.log
+crash.*.log
+
+# Exclude all .tfvars files, which are likely to contain sensitive data
+*.tfvars
+*.tfvars.json
+
+# Ignore override files as they are usually used to override resources locally
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Include override files as they might contain credentials
+!override.tf
+!override.tf.json
+!*_override.tf
+!*_override.tf.json
+
+# Ignore CLI configuration files
+.terraformrc
+terraform.rc
+
+# ====================
+# Docker
+# ====================
+docker-compose.override.yml
+.dockerignore
+
+# ====================
+# Kubernetes
+# ====================
+kubeconfig
+*.kubeconfig
+
+# ====================
+# Secrets & Credentials
+# ====================
+secrets/
+credentials/
+*.key
+*.pem
+*.ppk
+.aws/
+.kube/
+
+# ====================
+# Build & Dependencies
+# ====================
+*.tgz
+*.tar.gz
+*.zip
+
+# ====================
+# Logs
+# ====================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# ====================
+# OS
+# ====================
+.DS_Store
+Thumbs.db
+.thumbsdb
+*.bak
+*.tmp
+
+# ====================
+# Testing
+# ====================
+coverage/
+.nyc_output/
+.jest_cache/
+.mocha_outputs/
+test-results/
+
+# ====================
+# Temporary Files
+# ====================
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# ====================
+# Database
+# ====================
+*.db
+*.sqlite
+*.sqlite3
+*.postgres_dump
+
+# ====================
+# Project Specific
+# ====================
+uploads/
+backend/src/uploads/
+.cache/
+temp/
+.tmp/
+
+# Frontend build
+frontend/dist/
+frontend/build/
+
+# Backend uploads
+backend/uploads/
+
+# ====================
+# IDE Specific - VSCode
+# ====================
+.vscode/settings.json
+.vscode/launch.json
+.vscode/extensions.json
+.vscode/*.code-snippets
+
+# ====================
+# Helm
+# ====================
+helm/smartgov/charts/
+*.tgz
+
+# ====================
+# CI/CD Artifacts
+# ====================
+.github/workflows/temp/
+ci-artifacts/
+
+# ====================
+# Miscellaneous
+# ====================
+.envrc
+.tool-versions
+.editorconfig.local

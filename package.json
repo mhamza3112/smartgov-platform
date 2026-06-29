@@ -1,0 +1,10 @@
+{
+  "name": "smartgov-platform",
+  "private": true,
+  "scripts": {
+    "backend:install": "cd backend && npm install",
+    "frontend:install": "cd frontend && npm install",
+    "backend:start": "cd backend && npm run start",
+    "frontend:build": "cd frontend && npm run build"
+  }
+}
